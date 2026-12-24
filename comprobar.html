@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprobar · Lotería de Navidad</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="cabecera"><div class="wrap cabecera-interior"><div><h1>Comprueba tus décimos</h1><p>Consulta los premios asociados al Gordo de tus n&uacute;meros.</p></div><aside class="decimo" aria-label="Datos del sorteo">
+<span class="decimo-fecha">22 DIC 2026</span>
+<strong>20 &euro;</strong>
+<span>por d&eacute;cimo</span>
+</aside></div></header>
+<main class="wrap">
+<div class="barra-navegacion"><nav class="modos" aria-label="Modalidades"><a href="index.html">Jugar</a><a href="distribucion.html">Simular</a><a href="comprobar.html" aria-current="page">Comprobar</a></nav><div class="opcion-idioma"><label for="idioma">Idioma / Language</label><select id="idioma"><option value="es" lang="es">Espa&ntilde;ol</option><option value="en" lang="en">English</option></select></div></div>
+<section class="panel">
+<form id="comprobar">
+<div class="row"><label>N&uacute;mero del Gordo <input id="gordo-real" type="text" inputmode="numeric" pattern="[0-9]{1,5}" maxlength="5" required></label></div>
+</form>
+<h2>Tu compra</h2>
+<div class="row" role="group" aria-label="Elegir n&uacute;meros">
+<button type="button" id="lista-manual" class="primary" aria-pressed="true">Manual</button>
+<button type="button" id="lista-aleatorio" aria-pressed="false">Aleatorio</button></div>
+<form id="anadir-decimo">
+<div class="row">
+<div class="grow" id="lista-campo-numero"><label for="numero-comprado">N&uacute;mero</label><input id="numero-comprado" type="text" inputmode="numeric" pattern="[0-9]{1,5}" maxlength="5" placeholder="00000" required></div>
+<div><label for="cantidad-comprada">Cantidad</label><input id="cantidad-comprada" type="number" min="1" max="2050" value="1" required></div>
+<button type="submit">A&ntilde;adir</button>
+</div>
+<p class="subtle" id="lista-ayuda-aleatorio" hidden>A&ntilde;ade un d&eacute;cimo por cada n&uacute;mero aleatorio distinto.</p>
+</form>
+<p id="lista-info" aria-live="polite"></p>
+<div class="table-wrap" id="lista-comprados" hidden><table><thead><tr><th>N&uacute;mero</th><th>D&eacute;cimos</th><th>Cantidad</th></tr></thead><tbody id="comprados"></tbody></table></div>
+<div class="row"><button id="lista-vaciar" type="button" disabled>Vaciar compra</button></div>
+<p class="message" id="mensaje-lista" role="status"></p>
+<div class="row"><button id="enviar-comprobacion" class="primary" type="submit" form="comprobar" disabled>Comprobar d&eacute;cimos</button></div>
+<p class="subtle">La comprobación cubre el Gordo, sus aproximaciones, su centena, las dos últimas cifras y el reintegro. Para confirmar otros premios necesitas el resultado completo del sorteo.</p>
+</section>
+<section class="panel" id="resultado" hidden>
+<h2>Premios comprobados</h2>
+<p id="resumen" role="status"></p>
+<div class="table-wrap"><table><thead><tr><th>Número</th><th>Décimos</th><th>Concepto</th><th>Bruto</th><th>Retención</th><th>Neto</th></tr></thead><tbody id="premios"></tbody></table></div>
+</section>
+</main><script src="idioma.js"></script><script src="sorteo.js"></script><script src="compra.js"></script><script src="comprobar.js"></script>
+</body></html>

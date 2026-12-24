@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de la Lotería de Navidad</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="cabecera"><div class="wrap cabecera-interior"><div>
+<h1>Lotería de Navidad</h1>
+<p>Configura tu compra y simula el sorteo de 2026.</p>
+</div><aside class="decimo" aria-label="Datos del sorteo">
+<span class="decimo-fecha">22 DIC 2026</span>
+<strong>20 &euro;</strong>
+<span>por d&eacute;cimo</span>
+</aside></div></header>
+<main class="wrap">
+<div class="barra-navegacion"><nav class="modos" aria-label="Modalidades"><a href="index.html" aria-current="page">Jugar</a><a href="distribucion.html">Simular</a><a href="comprobar.html">Comprobar</a></nav><div class="opcion-idioma"><label for="idioma">Idioma / Language</label><select id="idioma"><option value="es" lang="es">Espa&ntilde;ol</option><option value="en" lang="en">English</option></select></div></div>
+<div class="grid">
+<section class="panel panel-ventas" aria-labelledby="ventas-titulo">
+<h2 id="ventas-titulo">Ventas del sorteo</h2>
+<div class="row" id="escenarios">
+<button type="button" id="real">Real 2026</button>
+<button type="button" id="completa">100 %</button>
+<button type="button" id="personal">Personalizado</button>
+</div>
+<div class="row"><label for="ventas">Porcentaje vendido</label>
+<input id="ventas" type="number" min="0" max="100" step="any" value="100" aria-label="Porcentaje vendido entre 0 y 100"> %</div>
+<input id="ventas-rapidas" type="range" step="0.01" min="0" max="100" value="100" aria-label="Ajustar el porcentaje vendido">
+<p id="ventas-info" class="subtle"></p>
+<p class="subtle"><a href="https://www.europapress.es/sociedad/noticia-ventas-sorteo-navidad-aumentan-23-36372-millones-20261222085041.html" target="_blank" rel="noopener">Ventas provisionales de SELAE (Europa Press)</a></p>
+<p class="subtle">El total vendido incluye tus décimos. Un 0 % permite simular el sorteo sin compradores.</p>
+</section>
+<section class="panel panel-compra" aria-labelledby="cesta-titulo">
+<h2 id="cesta-titulo">Tu compra</h2>
+<div class="row" role="group" aria-label="Elegir n&uacute;meros">
+<button type="button" id="modo-manual" class="primary" aria-pressed="true">Manual</button>
+<button type="button" id="modo-aleatorio" aria-pressed="false">Aleatorio</button></div>
+<form id="compra">
+<div class="row">
+<div class="grow" id="numero-manual"><label for="numero">Número</label><input id="numero" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{1,5}" placeholder="00000"></div>
+<div><label for="cantidad">Cantidad</label><input id="cantidad" type="number" min="1" max="100000" value="1" required></div>
+<button id="anadir-manual" type="submit">Añadir</button>
+</div>
+<div class="row" id="compra-aleatoria" hidden><button id="distintos" type="button">A&ntilde;adir esa cantidad de n&uacute;meros distintos</button></div>
+</form>
+<p id="mensaje" class="message" role="status"></p>
+<p id="cesta-info" aria-live="polite"></p>
+<div class="table-wrap" id="cesta-tabla" hidden><table><thead><tr><th>Número</th><th>Décimos</th><th>Cantidad</th></tr></thead><tbody id="cesta"></tbody></table></div><div class="row" id="cesta-paginador" hidden><button type="button" id="cesta-anterior">Anterior</button><button type="button" id="cesta-siguiente">Siguiente</button><span id="cesta-página" aria-live="polite"></span></div>
+<div class="row"><button class="primary" id="sortear">Generar sorteo</button><button id="hasta-ganar" type="button">Jugar hasta ganar</button><button id="vaciar">Vaciar compra</button></div>
+<div id="opciones-espera" hidden>
+<label for="meta-jugar">Objetivo para detenerse</label>
+<select id="meta-jugar"><option value="beneficio">Obtener beneficio en un sorteo</option><option value="premio">Cobrar cualquier premio</option><option value="gordo">Ganar el Gordo</option></select>
+<div class="row"><button id="iniciar-espera" class="primary" type="button">Iniciar repetición</button><button id="parar-espera" type="button" disabled>Detener</button></div>
+<p class="subtle">Cada intento repite tu compra completa. El balance acumula todos los premios y costes hasta detenerse.</p>
+<div class="contador-espera" id="contador-espera" hidden>
+  <span>Intentos realizados</span><strong id="numero-intentos">0</strong>
+</div>
+<dl class="metrics" id="balance-espera" hidden></dl>
+<p id="estado-espera" role="status"></p>
+</div>
+</section>
+</div>
+<div id="resultados" hidden>
+<section class="panel gordo"><h2 id="resultado-titulo" tabindex="-1">El Gordo</h2><strong id="gordo"></strong><span>400.000 € por décimo · Primer premio</span></section>
+<div class="grid">
+<section class="panel"><h2>Tu resultado</h2><dl class="metrics" id="tu-resultado"></dl><div class="table-wrap" id="jugados-tabla"><table><thead><tr><th>Número</th><th>Décimos</th><th>Premio bruto</th><th>Retenci&oacute;n</th><th>Cobro neto</th></tr></thead><tbody id="jugados"></tbody></table></div><div class="row" id="jugados-paginador" hidden><button type="button" id="jugados-anterior">Anterior</button><button type="button" id="jugados-siguiente">Siguiente</button><span id="jugados-página" aria-live="polite"></span></div></section>
+<section class="panel"><h2>Impacto económico para el Estado</h2>
+<p class="subtle">Se simula qué décimos se venden al azar, respetando tu compra y el total vendido. Las cifras del sorteo son simuladas, incluso al usar las ventas de 2026.</p>
+<dl class="metrics" id="resumen-ventas"></dl>
+<p class="subtle">El resultado público suma el margen de SELAE y las retenciones antes de comisiones y gastos.</p></section>
+</div>
+<section class="panel">
+<h2>Números ganadores</h2>
+<div class="table-wrap"><table><thead><tr><th>Premio</th><th>Número</th><th>Importe del premio por décimo</th></tr></thead><tbody id="principales"></tbody></table></div>
+<details><summary id="todos-titulo">Ver todos los números premiados</summary>
+<div class="row"><div><label for="buscar">Buscar número</label><input id="buscar" type="text" inputmode="numeric" maxlength="5" placeholder="00000"></div><button id="anterior" type="button">Anterior</button><button id="siguiente" type="button">Siguiente</button><span id="pagina" class="subtle" aria-live="polite"></span></div>
+<div class="table-wrap"><table><thead><tr><th>Número</th><th>Premios</th><th>Total por décimo</th></tr></thead><tbody id="todos"></tbody></table></div>
+</details>
+</section>
+</div>
+<footer class="subtle">Simulación sin dinero real. <a href="https://www.loteriasyapuestas.es/f/loterias/documentos/Loter%C3%ADa%20Nacional/programas%20de%20premios/PROGRAMAS_PREMIOS_CUARTO_TRIMESTRE_2026_SABADOS.pdf#page=12">Plan oficial de premios de SELAE</a></footer>
+</main>
+<script src="idioma.js"></script><script src="sorteo.js"></script>
+<script src="jugar.js"></script>
+</body>
+</html>

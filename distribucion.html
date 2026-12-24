@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simular &middot; Loter&iacute;a de Navidad</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="cabecera"><div class="wrap cabecera-interior"><div><h1>Simular la Loter&iacute;a de Navidad</h1><p>Explora premios y probabilidades.</p></div><aside class="decimo" aria-label="Datos del sorteo">
+<span class="decimo-fecha">22 DIC 2026</span>
+<strong>20 &euro;</strong>
+<span>por d&eacute;cimo</span>
+</aside></div></header>
+<main class="wrap">
+<div class="barra-navegacion"><nav class="modos" aria-label="Modalidades"><a href="index.html">Jugar</a><a href="distribucion.html" aria-current="page">Simular</a><a href="comprobar.html">Comprobar</a></nav><div class="opcion-idioma"><label for="idioma">Idioma / Language</label><select id="idioma"><option value="es" lang="es">Espa&ntilde;ol</option><option value="en" lang="en">English</option></select></div></div>
+<section class="panel" id="montecarlo">
+<h2>Monte Carlo</h2>
+<h2>Tu compra</h2>
+<div class="row" role="group" aria-label="Elegir n&uacute;meros">
+<button type="button" id="lista-manual" class="primary" aria-pressed="true">Manual</button>
+<button type="button" id="lista-aleatorio" aria-pressed="false">Aleatorio</button></div>
+<form id="anadir-decimo">
+<div class="row">
+<div class="grow" id="lista-campo-numero"><label for="numero-comprado">N&uacute;mero</label><input id="numero-comprado" type="text" inputmode="numeric" pattern="[0-9]{1,5}" maxlength="5" placeholder="00000" required></div>
+<div><label for="cantidad-comprada">Cantidad</label><input id="cantidad-comprada" type="number" min="1" max="2050" value="1" required></div>
+<button type="submit">A&ntilde;adir</button>
+</div>
+<p class="subtle" id="lista-ayuda-aleatorio" hidden>A&ntilde;ade un d&eacute;cimo por cada n&uacute;mero aleatorio distinto.</p>
+</form>
+<p id="lista-info" aria-live="polite"></p>
+<div class="table-wrap" id="lista-comprados" hidden><table><thead><tr><th>N&uacute;mero</th><th>D&eacute;cimos</th><th>Cantidad</th></tr></thead><tbody id="comprados"></tbody></table></div>
+<div class="row"><button id="lista-vaciar" type="button" disabled>Vaciar compra</button></div>
+<p class="message" id="mensaje-lista" role="status"></p>
+<form id="configurar">
+<p class="subtle">La misma compra se repite en cada sorteo. Cada d&eacute;cimo cuesta 20 &euro;.</p>
+<div class="row"><div><label for="objetivo">Qu&eacute; cuenta como &eacute;xito</label><select id="objetivo"><option value="gordo">Ganar el Gordo</option><option value="premio">Cobrar cualquier premio</option><option value="beneficio">Ganar dinero tras impuestos</option><option value="importe">Alcanzar un beneficio neto personalizado</option><option value="varios">Cobrar premio en varios n&uacute;meros</option><option value="directos">Acertar varios premios directos</option></select></div>
+<div><label for="repeticiones">N&uacute;mero de simulaciones</label><input id="repeticiones" type="number" min="1" max="100000" value="10000" required></div></div>
+
+<div id="ajuste-importe" hidden><label for="importe">Beneficio neto m&iacute;nimo en un solo sorteo (&euro;)</label><input id="importe" type="number" min="0" max="10000000" step="0.01" value="100"><p class="subtle">Premios menos impuestos y menos el coste de todos tus d&eacute;cimos de ese sorteo.</p></div>
+<fieldset id="ajuste-directos" hidden><legend>Cu&aacute;ntos n&uacute;meros deben estar premiados</legend>
+<div class="row" id="tipos-directos" aria-label="Premios directos que cuentan"></div>
+<label for="minimo-directos">N&uacute;meros de tu compra que deben acertar como m&iacute;nimo en el mismo sorteo</label><input id="minimo-directos" type="number" min="1" max="50" value="1">
+</fieldset>
+<div class="row"><button id="simular-espera" class="primary" disabled>Simular</button></div>
+<p id="error-espera" role="status" class="message"></p>
+</form>
+</section>
+
+<section class="panel" id="panel-resultados" hidden aria-label="Gráficos de resultados">
+<div id="resultados" hidden>
+<div class="row"><label for="modo-grafico">Gr&aacute;fico</label>
+<select id="modo-grafico"><option value="resumen">Resumen de resultados</option><option value="importes">Probabilidad por importe exacto</option></select></div>
+<div id="columnas" class="columnas"></div>
+<div id="vista-por-importe" hidden>
+<p id="ayuda-grafico" class="subtle">Cada columna es un premio bruto total de tu compra por sorteo, incluidos los premios acumulados y los 0 &euro;. El eje vertical usa una escala logar&iacute;tmica. Despl&aacute;zate horizontalmente para ver todos los importes observados.</p>
+<div class="grafico-importes">
+<div id="eje-probabilidad" class="eje-probabilidad" aria-hidden="true"></div>
+<div class="desplazar-importes" tabindex="0" role="region" aria-label="Probabilidad por importe de premio bruto" aria-describedby="ayuda-grafico"><div id="columnas-importe" class="columnas-importe"></div></div>
+</div>
+</div>
+<p id="resultado-objetivo" role="status"></p>
+<dl class="metrics" id="metricas"></dl>
+</div>
+</section>
+<section class="panel" id="detalle" hidden>
+<h2>Premios por importe</h2>
+<p class="subtle">Cada fila corresponde a un premio bruto posible observado. Los premios que coinciden en un número se suman.</p>
+<div class="table-wrap"><table><thead><tr><th>Premio bruto</th><th>Balance antes de impuestos</th><th>Probabilidad estimada</th></tr></thead><tbody id="importes"></tbody></table></div>
+</section>
+
+</main>
+<script src="idioma.js"></script><script src="sorteo.js"></script><script src="distribucion.js"></script><script src="compra.js"></script><script src="montecarlo.js"></script>
+</body></html>
