@@ -208,7 +208,7 @@ const preferenciaIdioma = (() => {
   try { return localStorage.getItem("loteria-idioma"); }
   catch { return null; }
 })();
-const idioma = (urlIdioma.searchParams.get("lang") || preferenciaIdioma) === "en" ? "en" : "es";
+const idioma = (urlIdioma.searchParams.get("lang") || preferenciaIdioma) === "es" ? "es" : "en";
 const localeSorteo = idioma === "en" ? "en-GB" : "es-ES";
 const t = texto => idioma === "en" && Object.hasOwn(textosIngles, texto) ? textosIngles[texto] : texto;
 
