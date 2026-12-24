@@ -1,28 +1,28 @@
-# Lotería de Navidad · Simulador
+# Spanish Christmas Lottery Simulator
 
-Proyecto personal para explorar la Lotería de Navidad española mediante simulaciones y métodos de Monte Carlo. Permite experimentar con compras de décimos, premios, impuestos y ventas sin utilizar dinero real.
+A personal project exploring Spain’s Christmas Lottery through Monte Carlo simulation. Experiment with ticket purchases, prizes, tax withholding and ticket sales without spending real money.
 
-## Cómo utilizarlo
+## Getting started
 
-Descarga el repositorio y abre **index.html** en tu navegador. No requiere instalar dependencias ni ejecutar un servidor.
+Download the repository and open **index.html** in your browser. No dependencies or server are required.
 
-- **Jugar** permite elegir números manualmente o al azar, generar un sorteo y repetir la compra hasta alcanzar un objetivo. Muestra los intentos y el balance acumulado.
-- **Simular** permite configurar el número de simulaciones y explorar histogramas, probabilidades y la tabla de premios por importe.
-- **Comprobar** permite introducir resultados y revisar los premios de los décimos seleccionados.
+- **Play** lets you select numbers manually or at random, run a draw and repeat your purchase until a goal is reached. It shows the attempt count and cumulative balance.
+- **Simulate** lets you choose the number of simulations and explore histograms, probabilities and the prize breakdown by amount.
+- **Check** lets you enter draw results and check the prizes for your selected tickets.
 
-La interfaz está disponible en español e inglés.
+The interface supports English and Spanish.
 
-## Modelo y limitaciones
+## Model and limitations
 
-El simulador utiliza el plan de premios configurado para 2026 y calcula las retenciones sobre la parte de cada premio que supera el mínimo exento. Los sorteos simulados son aleatorios. Los resultados dependen del tamaño de la muestra y los premios grandes pueden ser muy poco frecuentes.
+The simulator uses the configured 2026 prize schedule and calculates tax withholding on the portion of each prize above the exemption threshold. Draws are random. Results depend on the sample size, and large prizes can be extremely rare.
 
-El escenario de ventas permite explorar el efecto de los décimos no vendidos bajo el supuesto de venta aleatoria. Las cifras simuladas no representan los premios realmente pagados en un sorteo concreto.
+The sales scenario explores the effect of unsold tickets under a random-sales assumption. Simulated figures do not represent the actual prizes paid in a particular draw.
 
-## Estructura
+## Project structure
 
-- **index.html**, **distribucion.html** y **comprobar.html** contienen las tres vistas.
-- **sorteo.js** contiene la lógica del sorteo y las retenciones.
-- **compra.js** y los demás archivos JavaScript gestionan las compras, las vistas y las simulaciones.
-- **styles.css** define la presentación e **idioma.js** gestiona las traducciones.
+- **index.html**, **distribucion.html** and **comprobar.html** contain the three views.
+- **sorteo.js** contains the draw and tax logic.
+- **compra.js** and the other JavaScript files manage purchases, views and simulations.
+- **styles.css** defines the presentation and **idioma.js** manages translations.
 
-Este proyecto es educativo y no permite realizar apuestas reales.
+This is an educational project. It does not support real-money gambling.
